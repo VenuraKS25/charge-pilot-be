@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  # Service 1: The MQTT Broker (The Post Office)
+  mqtt:
+    image: eclipse-mosquitto:2
+    container_name: square1_mqtt
+    ports:
+      - "1883:1883" # Standard MQTT Port
+      - "9001:9001" # WebSockets for MQTT (Optional)
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+    restart: unless-stopped
+
+  # Service 2: The Brain Backend (FastAPI)
+#  backend:
+#    build: ./backend
+#    container_name: square1_api
+#    ports:
+#      - "8000:8000" # API Port
+#    environment:
+#      - MQTT_BROKER=mqtt
+#      - MQTT_PORT=1883
+#      - MQTT_TOPIC=square1/bess/telemetry
+#    depends_on:
+#      - mqtt
+#    restart: unless-stopped
